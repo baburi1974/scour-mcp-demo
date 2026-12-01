@@ -38,6 +38,9 @@ const server = oauthEnabled
   ? new MCPServer({
       ...baseConfig,
       oauth: oauthProxy({
+          // Canonical public MCP URL (RFC 8707 resource); behind a proxy the
+          // request host/scheme can't be trusted to build it.
+          ...(process.env.MCP_PUBLIC_URL ? { resource: process.env.MCP_PUBLIC_URL } : {}),
           upstream: github({
             clientId: process.env.GITHUB_CLIENT_ID!,
             clientSecret: process.env.GITHUB_CLIENT_SECRET!,
@@ -56,7 +59,8 @@ type Ctx = { auth?: { user?: { subject?: string; profile?: Record<string, unknow
 
 const userId = (ctx: Ctx) => ctx.auth?.user?.subject ?? "local-dev";
 const baseUrl = (ctx: Ctx) =>
-  process.env.PUBLIC_BASE_URL ?? (ctx.request ? new URL(ctx.request.url).origin : "http://localhost:3000");
+  (process.env.MCP_PUBLIC_URL ? new URL(process.env.MCP_PUBLIC_URL).origin : undefined) ??
+  (ctx.request ? new URL(ctx.request.url).origin : "http://localhost:3000");
 
 /** Error result usable from view-bound tools (typed to satisfy the output schema). */
 const viewError = (message: string) => ({ content: [{ type: "text" as const, text: message }], isError: true as const });

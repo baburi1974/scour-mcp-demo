@@ -55,6 +55,7 @@ Environment variables:
 GITHUB_CLIENT_ID=...
 GITHUB_CLIENT_SECRET=...
 MCP_USE_OAUTH_SECRET=...   # openssl rand -base64 32
+MCP_PUBLIC_URL=https://<host>/mcp   # canonical resource URL behind a proxy
 ```
 
 GitHub OAuth app callback URL: `https://<host>/mcp/oauth/callback`.
