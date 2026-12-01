@@ -29,7 +29,7 @@ export default function PieceCarousel() {
       <ModelContext content={saved.length ? `User saved from carousel to 'Shortlist': ${saved.join(", ")}` : ""} />
       <div className="scour font-sans">
         <div className="mb-2 flex items-baseline justify-between px-1">
-          <span className="text-sm font-medium text-neutral-800 dark:text-neutral-100">
+          <span className="text-sm font-medium text-neutral-500">
             {out.total} piece{out.total === 1 ? "" : "s"} found
           </span>
           <span className="text-xs text-neutral-500">mock catalog · prices in {out.currency}</span>
