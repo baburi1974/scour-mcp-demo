@@ -1,9 +1,10 @@
 import { MCPServer, error, object } from "mcp-use";
-import { github, memoryStorage, oauthProxy } from "mcp-use/oauth";
+import { github, oauthProxy } from "mcp-use/oauth";
 import { z } from "zod";
 
 import { CATALOG, toCurrency, type Currency } from "./src/catalog.js";
 import { pieceSvg } from "./src/images.js";
+import { singleInstanceStore } from "./src/oauth-store.js";
 import { costSummary, findProject, listProjects, touch, upsertProject } from "./src/projects.js";
 import { fmt, getPiece, normalizeCategory, search, summarize, type SearchFilters } from "./src/search.js";
 
@@ -47,8 +48,7 @@ const server = oauthEnabled
             scopes: ["read:user"],
           }),
           secret: process.env.MCP_USE_OAUTH_SECRET,
-          // Demo: in-memory. Production: postgresStorage / redisStorage.
-          storage: memoryStorage(),
+          storage: singleInstanceStore(), // production: postgresStorage / redisStorage
           consent: { mode: "remember" },
         }),
       publicLandingPage: true,

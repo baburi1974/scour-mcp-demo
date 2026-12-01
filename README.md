@@ -73,7 +73,7 @@ npm run typecheck
 
 - Replace `src/catalog.ts` / `src/search.ts` with calls to the listings API (keep the tool contracts).
 - Replace the in-memory project store in `src/projects.ts` with the platform's Projects API, called as the signed-in user.
-- Replace `memoryStorage()` with `postgresStorage` or `redisStorage` for OAuth sessions across instances.
+- Replace the single-instance OAuth store (`src/oauth-store.ts`) with `postgresStorage` or `redisStorage` so sign-ins survive redeploys and scale across instances.
 - Images: `/images/:id.svg` are placeholders; real listings return gallery photos.
 
 ## Layout
